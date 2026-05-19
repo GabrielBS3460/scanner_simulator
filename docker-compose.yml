@@ -1,0 +1,25 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: scanner-postgres
+    environment:
+      POSTGRES_DB: scanner_db
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  activemq:
+    image: apache/activemq-classic:6.1.2
+    container_name: scanner-activemq
+    ports:
+      - "61616:61616" # JMS
+      - "8161:8161"   # Web Console
+    environment:
+      ACTIVEMQ_USERS_admin: admin
+      ACTIVEMQ_USERS_user: password
+
+volumes:
+  postgres_data:
